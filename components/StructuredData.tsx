@@ -28,7 +28,7 @@ const localBusiness = {
   },
   areaServed: "Gostyń i okolice",
   knowsAbout: services.map((service) => service.title),
-  ...(company.facebookUrl ? { sameAs: [company.facebookUrl] } : {}),
+  sameAs: [company.facebookUrl],
 };
 
 export function StructuredData() {

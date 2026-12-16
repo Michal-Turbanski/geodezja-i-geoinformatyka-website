@@ -104,7 +104,7 @@ export function Contact() {
               icon={<FacebookIcon className="size-6" />}
               label="Facebook"
               value={company.fullName}
-              href={company.facebookUrl ?? undefined}
+              href={company.facebookUrl}
               external
             />
           </StaggerItem>

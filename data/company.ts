@@ -7,8 +7,7 @@ export const company = {
     href: "tel:+48604804117",
   },
   email: "anna.turbanska.guzniczak@gmail.com",
-  /** Facebook page address. Until it is set, the contact card shows the page name only. */
-  facebookUrl: null as string | null,
+  facebookUrl: "https://www.facebook.com/geodezjaigeoinformatyka",
   address: {
     street: "Podrzecze 30e",
     postalCode: "63-800",
