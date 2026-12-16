@@ -9,7 +9,10 @@ npm install
 npm run dev     # http://localhost:3000
 npm run lint
 npm run build   # static export to ./out
+npm run start   # serve ./out locally (http://localhost:3000)
 ```
+
+`next start` does not work with a static export, so `npm run start` serves `out/` with `serve`.
 
 ## Structure
 
