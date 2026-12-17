@@ -185,10 +185,7 @@ export function ServiceAreaMap() {
                   aria-hidden="true"
                   className={`size-4 shrink-0 rounded-sm transition-colors ${isActive ? "bg-brand" : "bg-brand-light"}`}
                 />
-                <span>
-                  <span className="block text-lg font-bold text-foreground">{county.name}</span>
-                  <span className="block text-sm text-muted">siedziba: {county.seat}</span>
-                </span>
+                <span className="text-lg font-bold text-foreground">{county.name}</span>
               </li>
             );
           })}

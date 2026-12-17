@@ -31,11 +31,11 @@ export const serviceAreaMap = map as {
   landmarks: MapPoint[];
 };
 
-/** Served counties in the order they are listed on the page, with their seats. */
-export const servedCounties: { id: CountyId; name: string; seat: string }[] = [
-  { id: "gostynski", name: "powiat gostyński", seat: "Gostyń" },
-  { id: "koscianski", name: "powiat kościański", seat: "Kościan" },
-  { id: "rawicki", name: "powiat rawicki", seat: "Rawicz" },
-  { id: "sremski", name: "powiat śremski", seat: "Śrem" },
-  { id: "sredzki", name: "powiat średzki", seat: "Środa Wielkopolska" },
+/** Served counties in the order they are listed on the page. */
+export const servedCounties: { id: CountyId; name: string }[] = [
+  { id: "gostynski", name: "powiat gostyński" },
+  { id: "koscianski", name: "powiat kościański" },
+  { id: "rawicki", name: "powiat rawicki" },
+  { id: "sremski", name: "powiat śremski" },
+  { id: "sredzki", name: "powiat średzki" },
 ];
