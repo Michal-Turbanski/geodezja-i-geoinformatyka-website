@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
+/* Brand palette taken from the company logo and business card. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f5f7fc;
+  --foreground: #1d1d1b;
+  --muted: #4a5468;
+  --border: #dbe3f1;
+  --brand: #1f4c9c;
+  --brand-deep: #163a7a;
+  --brand-light: #5f7fc0;
+  --brand-tint: #e9eef8;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-light: var(--brand-light);
+  --color-brand-tint: var(--brand-tint);
+  --font-sans: var(--font-titillium), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-light);
+  outline-offset: 3px;
+}
+
+/* Measuring tape scale: a long tick every 5th mark. */
+.ruler-ticks {
+  background-image:
+    repeating-linear-gradient(to right, var(--brand-light) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(to right, var(--brand) 0 1px, transparent 1px 40px);
+  background-size: 100% 50%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.ruler-ticks--light {
+  background-image:
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.55) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(to right, #ffffff 0 1px, transparent 1px 40px);
+}
+
+/* Faint surveying grid (map sheet), used as a section background. */
+.survey-grid {
+  background-image:
+    linear-gradient(to right, rgb(31 76 156 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(31 76 156 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.survey-grid--light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
 }

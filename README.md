@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# geodezja-i-geoinformatyka-website
 
-## Getting Started
+Business card website of **Geodezja i Geoinformatyka Anna Turbańska-Guźniczak**, a land surveying company based near Gostyń, Poland. Built with Next.js (App Router), TypeScript, Tailwind CSS and Motion, exported as a fully static site. The content is in Polish only.
 
-First, run the development server:
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static export to ./out
+npm run start   # serve ./out locally (http://localhost:3000)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`next start` does not work with a static export, so `npm run start` serves `out/` with `serve`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  layout.tsx     # root layout, fonts, metadata, structured data
+  page.tsx       # one-page site composed of sections
+  globals.css    # brand colour tokens and Tailwind setup
+  icon.svg       # favicon
+  robots.ts, sitemap.ts
+components/      # page sections (Hero, Services, About, Process, Contact...) and UI
+components/motion/
+                 # animations: survey network illustration, GNSS readout,
+                 # contour line dividers, traverse timeline, scroll ruler
+data/            # company details, services, process steps, navigation
+lib/             # fonts, metadata, site URL, coordinate formatting
+public/images/   # logo (SVG, converted from the vector artwork) and link preview image
+```
 
-## Learn More
+## Content
 
-To learn more about Next.js, take a look at the following resources:
+- Contact details, NIP, REGON and address: `data/company.ts`.
+- Services: `data/services.ts`.
+- Collaboration steps: `data/process.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Colours come from the company logo and business card: navy `#1f4c9c` and light blue `#5f7fc0`.
+- The typeface is Titillium Web, the same family as the logo.
+- Animations follow surveying motifs (contour lines, control points, a total station sighting a target, a measuring tape progress bar) and respect the visitor's "reduce motion" setting.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`output: "export"` in `next.config.ts` produces a static site in `out/`, ready for any static host.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.example.pl`) for production builds. It is used for canonical links, Open Graph tags, `sitemap.xml` and `robots.txt`.
