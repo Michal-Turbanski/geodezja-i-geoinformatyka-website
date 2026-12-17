@@ -1,4 +1,5 @@
 import { company } from "@/data/company";
+import { servedCounties } from "@/data/service-area";
 import { services } from "@/data/services";
 import { siteUrl } from "@/lib/site";
 
@@ -26,7 +27,10 @@ const localBusiness = {
     latitude: company.geo.latitude,
     longitude: company.geo.longitude,
   },
-  areaServed: "Gostyń i okolice",
+  areaServed: servedCounties.map((county) => ({
+    "@type": "AdministrativeArea",
+    name: county.name,
+  })),
   knowsAbout: services.map((service) => service.title),
   sameAs: [company.facebookUrl],
 };

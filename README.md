@@ -26,9 +26,11 @@ app/
 components/      # page sections (Hero, Services, About, Process, Contact...) and UI
 components/motion/
                  # animations: survey network illustration, GNSS readout,
-                 # contour line dividers, traverse timeline, scroll ruler
+                 # contour line dividers, traverse timeline, scroll ruler,
+                 # service area map
 data/            # company details, services, process steps, navigation
 lib/             # fonts, metadata, site URL, coordinate formatting
+scripts/         # data generators (service area map)
 public/images/   # logo (SVG, converted from the vector artwork) and link preview image
 ```
 
@@ -37,6 +39,7 @@ public/images/   # logo (SVG, converted from the vector artwork) and link previe
 - Contact details, NIP, REGON and address: `data/company.ts`.
 - Services: `data/services.ts`.
 - Collaboration steps: `data/process.ts`.
+- Service area (counties): `data/service-area.ts`. The county outlines in `data/service-area-map.json` are generated from the State Register of Borders (PRG, GUGiK) by `node scripts/generate-service-area-map.mjs`; edit `SERVED_COUNTIES` there and rerun it to change the highlighted counties.
 
 ## Design
 
